@@ -1,7 +1,6 @@
-def UserInput():
-    message = input("WhaleWS>")
-    if message.lower()=='whalews --help' or message.lower()=="--help" or message.lower()=="-h" :
-        print('''
+
+#commands to implement
+'''
 WhaleWS 0.1 - run containers on a WhaleWS server
 
 USAGE
@@ -35,6 +34,4 @@ OPTIONS (all commands)
   --json            Print raw JSON instead of formatted text
 
 Run "whale <command> --help" for details on one command.
-''')
-        return ""
-
+'''

@@ -2,6 +2,10 @@ import asyncio
 import websockets
 import json
 
+
+def socket_termination():
+    pass
+
 async def keepalive(websocket, ping_interval=25):
     while True:
         await asyncio.sleep(ping_interval)
@@ -11,25 +15,22 @@ async def keepalive(websocket, ping_interval=25):
         except websockets.ConnectionClosed:
             break
 
-async def main():
-    async with websockets.connect("ws://localhost:8756") as websocket:
-        # Run heartbeat in background
-
-        heartbeat_task = asyncio.create_task(keepalive(websocket))
-        try:
-        
-            # Keep listening until connection is closed by server/client
-            async for message in websocket:
-                data = json.loads(message)
-                if data.get("type") == "pong":
-                    continue
-                print(f"Received: {data}")
-        finally:
-            heartbeat_task.cancel()
-
-def socketClosur():
+async def send_commands():
     pass
 
+async def handle_connection():
+    pass
+
+
+async def main():
+    async with websockets.connect("ws://localhost:8756") as websocket:
+    
+        heartbeat_task = asyncio.create_task(keepalive(websocket))
+    
+        command_handler = asyncio.create_task(send_commands())
+    
+        respone_handler = asyncio.create_task(handle_connection())
+        
 if __name__=="__main__":
 
     asyncio.run(main())
