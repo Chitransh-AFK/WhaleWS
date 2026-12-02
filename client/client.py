@@ -1,7 +1,7 @@
 import asyncio
 import websockets
 import json
-
+from command_checker import validate_Command
 
 def socket_termination():
     pass
@@ -16,7 +16,14 @@ async def keepalive(websocket, ping_interval=25):
             break
 
 async def send_commands():
-    pass
+    while True:
+        command = input("Whales> ")
+        if not command:
+            continue
+        
+        isValid = validate_Command(command)
+        if isValid[0]==True:
+            pass
 
 async def handle_connection():
     pass
