@@ -24,5 +24,5 @@ def validate_Command(command):
 
     else:
         return {"isValid":False,"reason":f"command not in database either {main_command} or {sub_command}"}
-
+    
 
