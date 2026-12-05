@@ -1,5 +1,9 @@
 
+"""The "language" that the WhaleWS client and server speak.
+Both sides import this file, so the message format lives in exactly one place.
 
+Tests live in tests/test_protocol.py  (run: python -m pytest -v)
+"""
 from __future__ import annotations
 
 import json
@@ -26,7 +30,7 @@ class MsgType(str,Enum):
     STOP= "stop"
 
     #replies
-    RESPONS= "response"
+    RESPONSE= "response"
     ERROR="error"
 
 class ProtocolError(Exception):
@@ -34,7 +38,7 @@ class ProtocolError(Exception):
         ths class raises error is incomming data is not valid"""
 
 def _new_id()->str:
-    return uuid.uuid4.hex[:8]
+    return uuid.uuid4().hex[:8]
 
 @dataclass
 class Message:

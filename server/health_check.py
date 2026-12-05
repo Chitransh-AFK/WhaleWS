@@ -37,15 +37,15 @@ def _run(cmd: list[str],timeout:float =5)->str | None:
 class HealthChecker:
     DOCKER_CACHE_SECONDS= 30
 
-    def __inti__(self)->None:
+    def __init__(self)->None:
         self._started = time.monotonic()
         self._docker_cache: tuple[float,dict]|None = None
         psutil.cpu_percent(interval=None)
 
-        def os_name(self)->str:
+    def os_name(self)->str:
             return _OS_NAMES.get(platform.system(),platform.system())
 
-        def cpu(self,sample:float | None= None)->dict:
+    def cpu(self,sample:float | None= None)->dict:
             """Usage is measured since the previous call, unless `sample` seconds is given"""
             freq = psutil.cpu_freq()
             threads = psutil.cpu_count(logical=True)
